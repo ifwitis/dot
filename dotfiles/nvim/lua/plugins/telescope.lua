@@ -12,8 +12,13 @@ return {
     keys = {
       {
         "<leader>ff",
-        function() require("telescope.builtin").find_files() end,
+        function() require("telescope.builtin").find_files({ hidden = true }) end,
         desc = "Find files",
+      },
+      {
+        "<leader>fa",
+        function() require("telescope.builtin").find_files({ hidden = true, no_ignore = true }) end,
+        desc = "Find all files"
       },
       {
         "<leader>fg",
