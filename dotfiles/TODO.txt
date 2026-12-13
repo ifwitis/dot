@@ -1,0 +1,5 @@
+- yabai (w/out turning off SIP)
+- skhd (keybinds for yabai)
+- JankyBorders (colored borders w/ yabai)
+- sketchybar
+- yazi
