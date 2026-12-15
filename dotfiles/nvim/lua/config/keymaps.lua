@@ -165,8 +165,8 @@ map('n', '<leader>sh', '<cmd>split<CR>', { desc = "Split window horizontally" })
 -- map('n', '<M-Right>', '<C-w>>', { desc = "Increase window width" })
 
 -- Scrolling
-map({ 'v', 'n' }, '<S-k>', '5kzz', { desc = "Scroll up faster" })
-map({ 'v', 'n' }, '<S-j>', '5jzz', { desc = "Scroll down faster" })
+map({ 'v', 'n' }, 'K', '<C-u>zz', { desc = "Scroll up faster" })
+map({ 'v', 'n' }, 'J', '<C-d>zz', { desc = "Scroll down faster" })
 
 ------------------------------------------------------
 ---------------- Buffer Navigation -------------------
@@ -488,11 +488,6 @@ for _, key in ipairs(comment_keys) do
   -- VISUAL MODE: Toggle the highlighted block
   map('v', key, 'gc', { remap = true, desc = 'Comment: Toggle block' })
 end
-
-
-
--- ================================================================================================================================================================
-
 
 
 -- =======================================================================
