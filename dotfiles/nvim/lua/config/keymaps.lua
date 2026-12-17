@@ -46,35 +46,32 @@ end
 -- =======================================================================
 
 -- Reload configs
-map("n", "<leader>rl", function()
-  local plugins = require("lazy.core.config").plugins
-  local loaded = {}
-  for name, plugin in pairs(plugins) do
-    if plugin._.loaded then
-      table.insert(loaded, name)
-    end
+map("n", "<leader>rl", "<cmd>restart<CR>", {
+  desc = "Restart Neovim",
+})
+
+map("n", "<leader>rc", function()
+  local path = vim.uv.fs_realpath(vim.api.nvim_buf_get_name(0))
+  local config = vim.uv.fs_realpath(vim.fn.stdpath("config"))
+  if not path or not config
+    or not vim.startswith(path, config .. "/lua/config/") then
+    vim.notify("Not a core config file", vim.log.levels.WARN)
+    return
   end
-
-  table.sort(loaded)
-  _G.complete_lazy_plugins = function(arglead)
-    return vim.tbl_filter(function(name)
-      return vim.startswith(name, arglead)
-    end, loaded)
+  if vim.fs.basename(path) == "lazy.lua"
+    or vim.fs.basename(path) == "globals.lua" then
+    vim.notify("Restart required", vim.log.levels.WARN)
+    return
   end
-
-  local name = vim.fn.input({
-    prompt = "Reload plugin: ",
-    completion = "customlist,v:lua.complete_lazy_plugins",
-  })
-
-  if name ~= "" and plugins[name] then
-    vim.cmd("Lazy reload " .. vim.fn.fnameescape(name))
+  local ok, err = pcall(function()
+    vim.cmd.update()
+    dofile(path)
+  end)
+  if not ok then
+    vim.notify(err, vim.log.levels.ERROR)
+    return
   end
-end, { desc = "Reload Lazy plugin" })
-
-map("n", "<leader>rr", function()
-  vim.cmd("source %")
-  vim.notify("Reloaded " .. vim.fn.expand("%:t"), vim.log.levels.INFO)
+  vim.notify("Reloaded " .. vim.fs.basename(path))
 end, { desc = "Reload current config file" })
 
 -- Toggle indent size
@@ -86,6 +83,13 @@ map("n", "<leader>ti", function()
   vim.bo.expandtab = true
   vim.notify("Indentation changed: " .. width .. " spaces")
 end, { desc = "Toggle indentation size (2, 4)" })
+
+-----------------------------------------------------
+-------------- Remapped Text Editing ----------------
+-----------------------------------------------------
+
+map({ 'n', 'x' }, 'c', '"_c', { desc = "Change w/out yank" })
+map({ 'n', 'x' }, 'C', '"_C', { desc = "Change w/out yank" })
 
 -- Remap Redo to Leader+U
 map('n', 'U', '<C-r>', { desc = "Redo" })

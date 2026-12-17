@@ -8,13 +8,20 @@ command = /opt/homebrew/bin/tmux new-session -A -s main
 
 # send escape sequences for Option as Meta
 macos-option-as-alt = true
+
+# send Opt/Cmd + Backspace as Ctrl+W/U
+keybind = alt+backspace=text:\x17
+keybind = super+backspace=text:\x15
+
 # forward Option + arrow keys
 keybind = alt+left=text:\x1b[1;3D
 keybind = alt+right=text:\x1b[1;3C
 keybind = alt+up=text:\x1b[1;3A
 keybind = alt+down=text:\x1b[1;3B
+
 # forward Cmd+/ escape sequence as Ctrl+_ for commenting (might change)
 keybind = cmd+/=text:\x1f
+
 # release Cmd+z/Z/y native undo/redo bindings
 keybind = cmd+z=unbind
 keybind = cmd+shift+z=unbind
@@ -24,28 +31,31 @@ quick-terminal-size = 10%
 quick-terminal-autohide = true
 
 # select custom themes below from themes/ directory
-theme = default
+# theme = default
 # theme = nightcity
 # theme = phosphor
+theme = sakura
+# theme = dayfox
 
 font-family = "LiterationMono Nerd Font Mono" 
 
 background-opacity = 0.9
 background-blur = "true"
 window-show-tab-bar = "never"
-window-padding-x = 5 
+window-padding-x = 10
 window-padding-y = 10
 window-padding-balance = true
+window-padding-color = background
 bell-features = "no-title"
 # macos-titlebar-style = "hidden"
 macos-titlebar-style = "transparent"
 macos-titlebar-proxy-icon = "hidden"
-title = ""
+title = " "
 
 # select from custom shaders below
 
-custom-shader = shaders/cursor_smear.glsl
-custom-shader = shaders/bloom.glsl
+# custom-shader = shaders/cursor_smear.glsl
+# custom-shader = shaders/bloom.glsl
 # custom-shader = shaders/space.glsl
 # custom-shader = shaders/galaxy.glsl
 # custom-shader = shaders/crt.glsl

@@ -12,6 +12,7 @@ Options:
   -o, --opacity    Manage background opacity
   -s, --shader     Manage shaders
   -t, --theme      Manage themes
+  -r, --reset      Restore default appearance
   -h, --help       Show this help message
 
 Opacity:
@@ -34,6 +35,12 @@ Examples:
   gtty-config -t 2
 EOF
       return 0
+      ;;
+    -r|--reset)
+      gtty-config -s reset &&
+      gtty-config -t 1 &&
+      gtty-config -o 0.9
+      return $?
       ;;
     -o|--opacity)
       mode="opacity"
@@ -59,6 +66,14 @@ EOF
   if [[ ! -f "$config" ]]; then
     print -u2 -- "Config not found: $config"
     return 1
+  fi
+
+  # --- Shader Reset ---
+  if [[ "$mode" == "shader" && "$1" == "reset" ]]; then
+    sed -i '' '/^[[:space:]]*custom-shader[[:space:]]*=/s/^/# /' "${config:A}" ||
+      return 1
+    print -P -- "%F{2}[RESET]%f All shaders disabled."
+    return 0
   fi
 
   # --- Opacity ---

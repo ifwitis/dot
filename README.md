@@ -6,18 +6,18 @@ Up-to-date as of 2026-12-16
 ```text
 dot/
 ├── dotfiles/
-│   ├── ghostty/       # Terminal appearance, keybindings, and GLSL shaders
-│   ├── tmux/          # Sessions, pane navigation, and status bar
-│   ├── nvim/          # Neovim configuration and plugins
-│   ├── zsh/           # Shell configuration and modular scripts
 │   ├── bash/          # Arch, Windows, and WSL shell configurations
+│   ├── ghostty/       # Terminal appearance, keybindings, and GLSL shaders
 │   ├── git/           # Git configuration and hooks
-│   ├── ssh/           # SSH configuration
 │   ├── gnupg/         # GnuPG configuration files
-│   ├── kitty/         # Alternative terminal configuration
 │   ├── hypr/          # Hyprland and wallpapers
+│   ├── kitty/         # Alternative terminal configuration
+│   ├── nvim/          # Neovim configuration and plugins
 │   ├── opencode/      # OpenCode settings and commands
-│   └── skills/        # Reusable agent workflows
+│   ├── tmux/          # Sessions, pane navigation, and status bar
+│   ├── skills/        # Reusable agent workflows
+│   ├── ssh/           # SSH configuration
+│   └── zsh/           # Shell configuration and modular scripts
 ├── grub/              # GRUB configuration and themes
 └── wallpapers/        # Desktop wallpapers
 ```
@@ -30,18 +30,18 @@ Install [Homebrew](https://brew.sh/), then run:
 
 ```sh
 # core dependencies
-brew install git neovim tmux zoxide bat eza ripgrep fd
+brew install git neovim tmux zoxide bat eza ripgrep fd fastfetch
 brew install --cask ghostty font-liberation-nerd-font
 
 # optional tools
-brew install uv, imagemagick, cmake, bat, tealdeer, tree-sitter-cli
+brew install uv imagemagick chafa cmake bat tealdeer tree-sitter-cli
 
 # optional zsh prompts
 brew install powerlevel10k  # current default
 brew install starship
 ```
 
-Requires Neovim 0.11+. Install [NVM](https://github.com/nvm-sh/nvm) if using Node.js. Install a C++ compiler of your choice for the competitive programming helper functions.
+Requires Neovim 0.13.0+. Install [NVM](https://github.com/nvm-sh/nvm) if using Node.js. Install a C++ compiler of your choice for the competitive programming helper functions.
 
 ### Clone the repo
 
@@ -97,7 +97,20 @@ ZSH_PROMPT_ENGINE="p10k"    # Default: p10k, Alternatives: native, starship
 
 Store private secrets and environment variables outside the repository:
 ```sh
+umask 077
 mkdir -p "${XDG_CONFIG_HOME:-$HOME/.config}/local"
 touch "${XDG_CONFIG_HOME:-$HOME/.config}/local/secrets" # Default path recognized in .zshrc
 chmod 600 "${XDG_CONFIG_HOME:-$HOME/.config}/local/secrets"
+```
+
+## Additional Notes
+> [!NOTE] Currently using an unstable release of tmux: `next-3.9` in order to obtain the `pane-border-type separate` option.
+
+To use the same tmux configuration, with tmux already installed and running, apply the following:
+```sh
+brew unlink tmux
+brew install --HEAD tmux
+tmux kill-server
+tmux
+tmux -V
 ```

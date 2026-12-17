@@ -31,6 +31,14 @@ return {
         },
         sections = {
           { section = "header" },
+          -- { section = "startup" },
+          {
+            align = "center",
+            padding = 1,
+            text = {
+              { "v" .. tostring(vim.version()), hl = "SnacksDashboardFooter" },
+            },
+          },
           { section = "keys",         gap = 1,    padding = 1,            pane = 1 },
           { section = "recent_files", icon = " ", title = "Recent Files", padding = 1, limit = 5 },
         },

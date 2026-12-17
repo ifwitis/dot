@@ -9,7 +9,6 @@ return {
     { "<leader>rt", "<cmd>NvimTreeFocus<CR>",  desc = "Focus file tree" },
   },
   config = function()
-    vim.cmd([[hi NvimTreeNormal guibg=NONE ctermbg=NONE]])
     require("nvim-tree").setup({
       sync_root_with_cwd = true,
       respect_buf_cwd = true,

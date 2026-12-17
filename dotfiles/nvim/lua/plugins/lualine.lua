@@ -1,23 +1,41 @@
 return {
-    'nvim-lualine/lualine.nvim',
-    dependencies = { 'nvim-tree/nvim-web-devicons' }, -- Adds file icons
-    config = function()
-        require('lualine').setup({
-            options = {
-                theme = 'auto', -- Automatically matches your colorscheme
-                icons_enabled = true,
-            },
-            sections = {
-                lualine_x = {
-                    {
-                        require("noice").api.status.mode.get,
-                        cond = require("noice").api.status.mode.has,
-                    },
-                    'encoding',
-                    'fileformat',
-                    'filetype'
-                },
-            }
-        })
-    end
+  'nvim-lualine/lualine.nvim',
+  dependencies = { 'nvim-tree/nvim-web-devicons' },
+  config = function()
+    vim.opt.showcmd = true
+    vim.opt.showcmdloc = 'statusline'
+    vim.opt.showmode = false
+
+    require('lualine').setup({
+      options = {
+        theme = 'auto',
+        icons_enabled = true,
+        globalstatus = true,
+        component_separators = '',
+        section_separators = { left = '', right = '' },
+      },
+      sections = {
+        lualine_a = { 'mode' },
+        lualine_b = { 'branch', 'diff', 'diagnostics' },
+        lualine_c = {},
+        lualine_x = {
+          {
+            function()
+              local reg = vim.fn.reg_recording()
+              return reg ~= '' and 'REC @' .. reg or ''
+            end,
+            color = "DiagnosticError",
+          },
+          '%S',
+          'encoding',
+        },
+        lualine_y = {
+          { 'filetype', icons_enabled = false },
+        },
+        lualine_z = {
+          'location',
+        },
+      },
+    })
+  end
 }

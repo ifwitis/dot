@@ -21,5 +21,7 @@ palette = 10=#a0e8bd
 palette = 11=#f5d88b
 palette = 12=#adc0ff
 palette = 13=#ff79c6
-palette = 14=#a1edf0
 palette = 15=#f5efff
+
+# brightcyan -> cyberpurple
+palette = 14=#b4a0ed

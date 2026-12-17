@@ -16,7 +16,7 @@ o.mouse = 'a'                       -- Enable mouse support
 o.clipboard = 'unnamedplus'         -- Copy/paste to system clipboard
 o.cursorline = true                 -- Highlight current line
 o.cursorlineopt = "number"          -- Highlight current line number
-o.swapfile = false                  -- Don't use swapfile
+o.swapfile = true                   -- Swapfile for recovery
 o.completeopt = 'menuone,noinsert,noselect'  -- Autocomplete options
 opt.path:append("./")               -- Make directories relative
 
@@ -37,10 +37,12 @@ o.breakindent = true      -- Keep indentation on wrapped lines
 o.laststatus = 3          -- Set global statusline
 o.inccommand = "nosplit"  -- Set Ex command previews
 o.termguicolors = true    -- Enable 24-bit RGB colors
-o.cmdheight = 4           -- Increase cmd height to prevent blocking
+o.cmdheight = 1           -- Set cmd height
 o.hlsearch = false        -- Disable highlight searching
 
-o.guicursor = "n-v-c:block-Cursor,i-ci-ve:ver25-lCursor,r-cr:hor20,o:hor50"     -- Map GUI Cursor to reflect light/dark mode settings
+o.guicursor = "n-v-c:block-Cursor,i-ci-ve:ver25-lCursor,r-cr:hor20,o:hor50" -- Map GUI Cursor to reflect light/dark mode settings
+
+o.fillchars = "vert:┃,horiz:━,horizup:┻,horizdown:┳,vertleft:┫,vertright:┣,verthoriz:╋" -- Bold window borders
 
 -----------------------------------------------------------
 -- Tabs, indent
@@ -55,7 +57,7 @@ o.smartindent = true      -- Autoindent new lines
 -- Memory, CPU
 -----------------------------------------------------------
 o.hidden = true           -- Enable background buffers
-o.history = 100           -- Remember N lines in history
+o.history = 1000          -- Remember N lines in history
 o.undofile = true         -- Store persistent undo file
 o.lazyredraw = false      -- Faster scrolling
 o.synmaxcol = 240         -- Max column for syntax highlight

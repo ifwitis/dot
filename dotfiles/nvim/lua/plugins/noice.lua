@@ -52,7 +52,7 @@ return {
         max_width = 80,
         max_height = 40,
         timeout = 3000,
-        background_color = "#000000",
+        background_colour = "NormalFloat",
       },
     },
   },
