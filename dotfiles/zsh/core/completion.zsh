@@ -1,8 +1,24 @@
 # --- Colored completions + menu highlighting ---
-
-export LS_COLORS='di=1;34:ln=1;35:so=1;32:pi=1;33:ex=1;31:bd=1;34;46:cd=1;34;43:su=1;30;41:sg=1;30;46:tw=1;30;42:ow=1;30;43:fi=0:ma=48;5;31;38;5;15;1'
 export CLICOLOR=1
-export LSCOLORS='GxFxCxDxBxegedabagaced'
+
+# GNU ls and Zsh completions
+LS_COLORS='di=1;96:ln=1;38;5;208:so=1;32:pi=1;33:ex=1;32:bd=1;34;46:cd=1;34;43:su=1;30;41:sg=1;30;46:tw=1;30;42:ow=1;30;43:fi=0:or=1;31:mi=1;31:ma=45;30;1'
+# macOS BSD ls
+export LSCOLORS='ExFxCxDxCxEgedabagacad'
+# eza-specific colors
+export EZA_COLORS="$(
+  printf '%s:' \
+    {ur,uw,ux,ue,gr,gw,gx,tr,tw,tx,su,sf,xa,oc,xx,lc,lm,in,bl,lp}='38;5;246' \
+    {uu,un,uR,gu,gn,gR}='38;5;253' \
+    {nb,nk,ub,uk}=32 \
+    {nm,ng,nt,um,ug,ut}='1;32' \
+    sc=0 \
+    da='38;5;249'
+)"
+
+# Zsh completion styling
+zstyle ':completion:*' menu select
+zstyle ':completion:*' list-colors "${(s.:.)LS_COLORS}"
 
 # Enable the menu: highlights the current selection, arrow keys navigate.
 zstyle ':completion:*' menu select
@@ -33,7 +49,9 @@ bindkey "${terminfo[kcud1]}" down-line-or-beginning-search 2>/dev/null
 # Bind Shift+Tab
 bindkey '^[[Z' reverse-menu-complete
 
-# Handy ls shortcuts
+# ls shortcuts (eza)
+alias ls='eza --git --group-directories-first'
 alias ll='ls -lh'
-alias la='ls -Alh'
+alias la='ls -alh'
+alias lt='eza --tree --level=2'
 

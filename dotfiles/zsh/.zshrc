@@ -4,38 +4,25 @@ zmodload zsh/complist
 typeset -F START_TIME=$EPOCHREALTIME
 
 # Debug startup
-zmodload zsh/zprof
+# zmodload zsh/zprof
 
-# Setup autocomplete
+# ========================================
+# Completion
+# ========================================
+
 fpath=(${(uo)fpath})
 autoload -Uz compinit
 if [[ -n ${ZDOTDIR:-$HOME}/.zcompdump(#qN.mh+24) ]]; then
-    compinit
+  compinit
 else
-    compinit -C   # use cached dump, skip security scan
+  compinit -C   # use cached dump, skip security scan
 fi
 
-# Initialize the base system PATH
-export PATH="/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin:/usr/libexec"
+# ========================================
+# Keybindings
+# ========================================
 
-# Append additional tools
-export PATH="/${HOME}/.local/bin:${PATH}"   # uv package manager
-export PATH="/opt/homebrew/bin:${PATH}"     # Homebrew packages
-export PATH="/opt/podman/bin:${PATH}"       # Podman
-export PATH="${HOME}/.bun/bin:${PATH}"      # Bun 
-export PATH="${HOME}/.cargo/bin:${PATH}"    # Rust 
-export PATH="/Library/TeX/texbin:${PATH}"   # MacTeX CLI
-export PATH="${HOME}/.opencode/bin:${PATH}" # Opencode
-export PATH="${HOME}/.juliaup/bin:${PATH}"  # Julia 
-export GOPATH="${HOME}/.local/share/go"     # Configure golang's PATH
-export GPG_TTY=$TTY                         # Configure GPG terminal path
-unity() {                                   # Unity CLI 
-    unset -f unity
-    . "/Users/user/.unity/env"
-    unity "$@"
-}
-
-# Tmux
+# Tmux prefix
 bindkey -r "^[/"    # Unbind /
 
 # Vim mode + keybinds in terminal
@@ -50,18 +37,71 @@ bindkey -M viins '^R' history-incremental-search-backward
 bindkey -M viins '^[^?' backward-kill-word
 bindkey -M viins '^[^H' backward-kill-word
 
-# Lazy Load for NVM (Node Version Manager) initialization
-export NVM_DIR="$HOME/.nvm"
-nvm() {
-  unset -f nvm node npm npx corepack
-  [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
-  [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"
-  nvm "$@"
+# ========================================
+# Environment
+# ========================================
+
+typeset -U path PATH
+path=(
+  "$HOME/.juliaup/bin"    # Julia
+  "$HOME/.opencode/bin"   # Opencode
+  /Library/TeX/texbin     # MacTeX CLI
+  "$HOME/.cargo/bin"      # Rust
+  "$HOME/.bun/bin"        # Bun
+  /opt/homebrew/bin       # Homebrew
+  /opt/podman/bin         # Podman
+  "$HOME/.local/bin"      
+  /usr/local/bin
+  /usr/bin
+  /bin
+  /usr/sbin
+  /sbin
+  /usr/libexec
+)
+export PATH
+export GOPATH="$HOME/.local/share/go"   # Goland
+export GPG_TTY="$TTY"                   # GPG
+export NVM_DIR="$HOME/.nvm"             # NVM
+
+# ========================================
+# Lazy-loaded tools
+# ========================================
+
+# Unity CLI
+unity() {
+  unset -f unity
+  . "/Users/user/.unity/env"
+  unity "$@"
 }
-node() { unset -f nvm node npm npx corepack 2>/dev/null; [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"; node "$@"; }
-npm() { unset -f nvm node npm npx corepack 2>/dev/null; [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"; npm "$@"; }
-npx() { unset -f nvm node npm npx corepack 2>/dev/null; [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"; npx "$@"; }
-corepack() { unset -f nvm node npm npx corepack 2>/dev/null; [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"; corepack "$@"; }
+
+# Node version manager
+_load_nvm() {
+  unset -f nvm node npm npx corepack
+  [[ -s "$NVM_DIR/nvm.sh" ]] && source "$NVM_DIR/nvm.sh"
+  [[ -s "$NVM_DIR/bash_completion" ]] && source "$NVM_DIR/bash_completion"
+}
+nvm()      { _load_nvm; nvm "$@"; }
+node()     { _load_nvm; node "$@"; }
+npm()      { _load_nvm; npm "$@"; }
+npx()      { _load_nvm; npx "$@"; }
+corepack() { _load_nvm; corepack "$@"; }
+
+# =================================
+# ===== Command Alternatives ======
+# =================================
+
+# Zoxide
+eval "$(zoxide init zsh)"
+alias cd='z'
+
+# Bat 
+alias cat='bat'
+
+# Eza aliases in ./core/completion.zsh
+
+# ========================================
+# Session integration
+# ========================================
 
 # Configure TMUX session terminal history to exist independently
 if [ -n "$TMUX" ]; then
@@ -83,36 +123,89 @@ if [ -n "$NVIM" ]; then
   }
 fi
 
-# Bootstrap zsh config fragments from ~/.zshrc.other/
-if [ -d ~/.zshrc.other ]; then
-    for config_file in ~/.zshrc.other/.zshrc.*(.N); do
-        # echo "Setting up $config_file..."
-        source "$config_file"
-    done
+# ========================================
+# Configuration Boostrap
+# ========================================
+
+# ---------- Startup Logging ----------
+
+_zsh_ok() {
+  print -P -- "  %F{2}✓%f %F{6}$1%f $2"
+}
+_zsh_warn() {
+  print -u2 -P -- "  %F{3}! WARN%f  $*"
+}
+_zsh_error() {
+  print -u2 -P -- "  %F{1}✗ ERROR%f $*"
+}
+print -P "%F{8}╭─ Shell initialization ─╮%f"
+
+# ---------- Config Fragments ----------
+
+ZSH_CONFIG="${XDG_CONFIG_HOME:-$HOME/.config}/zsh"
+
+if [[ ! -d "$ZSH_CONFIG" ]]; then
+  _zsh_error "Missing configuration directory: $ZSH_CONFIG"
+  return 1
 fi
 
-# p10k theme
-source "$(brew --prefix)/share/powerlevel10k/powerlevel10k.zsh-theme"
+for dir in "$ZSH_CONFIG"/{core,scripts}; do
+  if [[ ! -d "$dir" ]]; then
+    _zsh_warn "Missing directory: ${dir:t}/"
+    continue
+  fi
 
-# Enable Powerlevel10k instant prompt. Should stay close to the top of ~/.zshrc.
-# Initialization code that may require console input (password prompts, [y/n]
-# confirmations, etc.) must go above this block; everything else may go below.
-if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]; then
-  source "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
+  for module in "$dir"/*.zsh(N-.); do
+    if [[ ! -r "$module" ]]; then
+      _zsh_error "Cannot read ${dir:t}/${module:t}"
+      continue
+    fi
+
+    if source "$module"; then
+      _zsh_ok "${dir:t}" "${module:t}"
+    else
+      _zsh_error "Failed to load ${dir:t}/${module:t}"
+    fi
+  done
+done
+
+unset dir module
+
+# ---------- Environment Variables ----------
+if [[ -r "${XDG_CONFIG_HOME:-$HOME/.config}/local/secrets" ]]; then
+  if source "${XDG_CONFIG_HOME:-$HOME/.config}/local/secrets"; then
+    _zsh_ok "local" "secrets"
+  else
+    _zsh_error "Failed to load local/secrets"
+  fi
 fi
 
-# =================================
-# ===== Command Alternatives ======
-# =================================
+# ========================================
+# Prompt Renderer
+# ========================================
 
-# Zoxide
-eval "$(zoxide init zsh)"
-alias cd='z'
-# Bat 
-alias cat='bat'
+ZSH_PROMPT_ENGINE="p10k"
+case "$ZSH_PROMPT_ENGINE" in
+  p10k|native|starship)
+    if [[ -r "$ZSH_CONFIG/prompts/$ZSH_PROMPT_ENGINE/init.zsh" ]]; then
+      if source "$ZSH_CONFIG/prompts/$ZSH_PROMPT_ENGINE/init.zsh"; then
+        _zsh_ok "prompt" "$ZSH_PROMPT_ENGINE"
+      else
+        _zsh_error "Failed to initialize $ZSH_PROMPT_ENGINE"
+      fi
+    else
+      _zsh_error "Missing prompts/$ZSH_PROMPT_ENGINE/init.zsh"
+    fi
+    ;;
+  *)
+    _zsh_error "Unknown prompt engine: $ZSH_PROMPT_ENGINE"
+    ;;
+esac
+
+unfunction _zsh_ok _zsh_warn _zsh_error
 
 # ====================================
-# ====================================
+# Startup Report
 # ====================================
 
 # Startup time calculation
@@ -121,5 +214,5 @@ integer TOTAL_MS=$(( (END_TIME - START_TIME) * 1000 ))
 print -P "%F{244}⚡ Shell initialized in ${TOTAL_MS}ms%f"
 
 # Debug startup
-zprof
+# zprof
 

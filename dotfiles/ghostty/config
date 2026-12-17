@@ -3,19 +3,19 @@
 
 keybind = global:alt+shift+t=toggle_quick_terminal
 
-# Automatically open tmux
+# automatically open tmux
 command = /opt/homebrew/bin/tmux new-session -A -s main
 
-# Send escape sequences for Option as Meta
+# send escape sequences for Option as Meta
 macos-option-as-alt = true
-# Forward Option + arrow keys
+# forward Option + arrow keys
 keybind = alt+left=text:\x1b[1;3D
 keybind = alt+right=text:\x1b[1;3C
 keybind = alt+up=text:\x1b[1;3A
 keybind = alt+down=text:\x1b[1;3B
-# Forward Cmd+/ escape sequence as Ctrl+_ for commenting (might change)
+# forward Cmd+/ escape sequence as Ctrl+_ for commenting (might change)
 keybind = cmd+/=text:\x1f
-# Release Cmd+z/Z/y native undo/redo bindings
+# release Cmd+z/Z/y native undo/redo bindings
 keybind = cmd+z=unbind
 keybind = cmd+shift+z=unbind
 keybind = cmd+y=unbind
@@ -23,11 +23,14 @@ keybind = cmd+y=unbind
 quick-terminal-size = 10%
 quick-terminal-autohide = true
 
+# select custom themes below from themes/ directory
+theme = default
+# theme = nightcity
+# theme = phosphor
+
 font-family = "LiterationMono Nerd Font Mono" 
 
-# background = #000000
-# foreground = #dadada
-background-opacity = 0.85
+background-opacity = 0.9
 background-blur = "true"
 window-show-tab-bar = "never"
 window-padding-x = 5 
@@ -37,32 +40,14 @@ bell-features = "no-title"
 # macos-titlebar-style = "hidden"
 macos-titlebar-style = "transparent"
 macos-titlebar-proxy-icon = "hidden"
-title = " "
+title = ""
 
-cursor-color = #dadada
-selection-background = #454545
-selection-foreground = #dadada
+# select from custom shaders below
 
-palette = 0=#000000
-palette = 1=#ec2427
-palette = 2=#45b64a
-palette = 3=#edb41f
-palette = 4=#4686c6
-palette = 5=#f36525
-palette = 6=#a4dde6
-palette = 7=#dadada
-
-palette = 8=#6e6a86
-palette = 9=#ec2427
-palette = 10=#45b64a
-palette = 11=#F7EE49
-palette = 12=#4686c6
-palette = 13=#f36525
-palette = 14=#a4dde6
-palette = 15=#ffffff
-
-# custom-shader = ~/.config/ghostty/shaders/space.glsl
-# custom-shader = ~/.config/ghostty/shaders/galaxy.glsl
-# custom-shader = ~/.config/ghostty/shaders/crt.glsl
-# custom-shader = ~/.config/ghostty/shaders/christmas.glsl
-# custom-shader-animation = true
+custom-shader = shaders/cursor_smear.glsl
+custom-shader = shaders/bloom.glsl
+# custom-shader = shaders/space.glsl
+# custom-shader = shaders/galaxy.glsl
+# custom-shader = shaders/crt.glsl
+# custom-shader = shaders/christmas.glsl
+custom-shader-animation = true
