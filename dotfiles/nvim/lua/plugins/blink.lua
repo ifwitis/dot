@@ -10,8 +10,6 @@ return {
   -- If you use nix, you can build from source with:
   -- build = 'nix run .#build-plugin',
 
-  ---@module 'blink.cmp'
-  ---@type blink.cmp.Config
   opts = {
     -- 'default' (recommended) for mappings similar to built-in completions (C-y to accept)
     -- 'super-tab' for mappings similar to vscode (tab to accept)
@@ -183,7 +181,8 @@ return {
     cmdline = {
       keymap = {
         preset = 'inherit',
-        ["<Tab>"] = { "show", "accept", "fallback", }
+        ["<Tab>"] = { "show", "accept", "fallback", },
+        ["<Esc>"] = { "cancel", "fallback" },
       },
       completion = {
         menu = { auto_show = true },

@@ -62,6 +62,7 @@ mkdir -p "$CONFIG_HOME" "$HOME/.config"
 
 ln -s "$DOTFILES/fastfetch" "$HOME/.config/fastfetch"
 ln -s "$DOTFILES/ghostty" "$HOME/.config/ghostty"
+ln -s "$DOTFILES/git" "$HOME/.config/git"
 ln -s "$DOTFILES/ssh/config" ~/.ssh/config
 ln -s "$DOTFILES/tmux/.tmux.conf" "$HOME/.tmux.conf"
 ln -s "$DOTFILES/nvim" "$CONFIG_HOME/nvim"

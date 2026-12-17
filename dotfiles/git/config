@@ -2,11 +2,9 @@
     defaultbranch = main
 [core]
     editor = nvim
-[filter "lfs"]
-    clean = git-lfs clean -- %f
-    smudge = git-lfs smudge -- %f
-    process = git-lfs filter-process
-    required = true
+    excludesFile = ~/.config/git/ignore
+[merge]
+  tool = nvimdiff
 [pager]
     diff = false
     branch = false
@@ -25,11 +23,13 @@
     gpgSign = true
 
 # Personal Config
-[includeIf "gitdir:~/Documents/"]
-    path = ~/.gitconfig-personal
-[includeIf "gitdir:~/Projects/"]
-    path = ~/.gitconfig-personal
+[includeIf "gitdir/i:/**/documents/"]
+    path = personal.gitconfig
+[includeIf "gitdir/i:/**/projects/"]
+    path = personal.gitconfig
 
 # Work Config
-[includeIf "gitdir:~/Documents/School/"]
-    path = ~/.gitconfig-work
+[includeIf "gitdir/i:/**/work/"]
+    path = work.gitconfig
+[includeIf "gitdir/i:/**/school/"]
+    path = work.gitconfig

@@ -46,9 +46,7 @@ end
 -- =======================================================================
 
 -- Reload configs
-map("n", "<leader>rl", "<cmd>restart<CR>", {
-  desc = "Restart Neovim",
-})
+map("n", "<leader>rl", "<cmd>restart<CR>", { desc = "Restart Neovim" })
 
 map("n", "<leader>rc", function()
   local path = vim.uv.fs_realpath(vim.api.nvim_buf_get_name(0))
@@ -84,15 +82,53 @@ map("n", "<leader>ti", function()
   vim.notify("Indentation changed: " .. width .. " spaces")
 end, { desc = "Toggle indentation size (2, 4)" })
 
------------------------------------------------------
--------------- Remapped Text Editing ----------------
------------------------------------------------------
+-- File navigation
+map("n", "<leader>fe", function()
+  local keys = vim.api.nvim_replace_termcodes(":e ", true, false, true)
+  vim.api.nvim_feedkeys(keys, "n", false)
+end, { desc = "Open a file" })
 
+-- File append
+map("n", "<leader>fn", function()
+  local dir = vim.fn.expand("%:p:h")
+  vim.ui.input({ prompt = "New file in " .. dir .. ": " }, function(input)
+    if input and input ~= "" then
+      vim.cmd.edit(dir .. "/" .. input)
+    end
+  end)
+end, { desc = "Append a new file" })
+
+-- File renaming
+map("n", "<leader>fr", function()
+  local old_path = vim.fn.expand("%:p")
+  local dir = vim.fn.expand("%:p:h")
+  local old_name = vim.fn.expand("%:t")
+  vim.ui.input({ prompt = "Rename to: ", default = old_name }, function(new_name)
+    if not new_name or new_name == "" or new_name == old_name then
+      return
+    end
+    local new_path = dir .. "/" .. new_name
+    local ok, err = vim.uv.fs_rename(old_path, new_path)
+    if not ok then
+      vim.notify("Rename failed: " .. tostring(err), vim.log.levels.ERROR)
+      return
+    end
+    vim.cmd.edit(new_path)
+    vim.cmd("bdelete #")
+  end)
+end, { desc = "Rename current file" })
+
+------------------------------------------------------
+------------------- Text Editing ---------------------
+------------------------------------------------------
+
+-- Remap Change to function without yanking
 map({ 'n', 'x' }, 'c', '"_c', { desc = "Change w/out yank" })
 map({ 'n', 'x' }, 'C', '"_C', { desc = "Change w/out yank" })
 
 -- Remap Redo to Leader+U
 map('n', 'U', '<C-r>', { desc = "Redo" })
+
 -- Remap Backspace to Delete
 map("n", "<BS>", function()
   local row, col = unpack(vim.api.nvim_win_get_cursor(0))
@@ -470,6 +506,11 @@ end
 ------------------- Terminal Mode --------------------
 ------------------------------------------------------
 map('t', '<Esc>', '<C-\\><C-n>', { desc = 'Exit terminal mode' })
+
+------------------------------------------------------
+----------------- Command-line Mode ------------------
+------------------------------------------------------
+map("c", "<Esc>", "<C-c>", { silent = true, desc = 'Exit command-line mode' })
 
 ------------------------------------------------------
 --------------- Commenting Shortcuts -----------------
