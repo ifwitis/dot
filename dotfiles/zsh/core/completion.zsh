@@ -2,18 +2,18 @@
 export CLICOLOR=1
 
 # GNU ls and Zsh completions
-LS_COLORS='di=1;96:ln=1;38;5;208:so=1;32:pi=1;33:ex=1;32:bd=1;34;46:cd=1;34;43:su=1;30;41:sg=1;30;46:tw=1;30;42:ow=1;30;43:fi=0:or=1;31:mi=1;31:ma=45;30;1'
+export LS_COLORS='di=1;96:ln=36:so=1;32:pi=1;33:ex=1;32:bd=1;34;46:cd=1;34;43:su=1;30;41:sg=1;30;46:tw=1;30;42:ow=1;30;43:fi=0:or=1;31:mi=1;31:ma=45;30;1'
 # macOS BSD ls
 export LSCOLORS='ExFxCxDxCxEgedabagacad'
 # eza-specific colors
 export EZA_COLORS="$(
   printf '%s:' \
-    {ur,uw,ux,ue,gr,gw,gx,tr,tw,tx,su,sf,xa,oc,xx,lc,lm,in,bl,lp}='38;5;246' \
-    {uu,un,uR,gu,gn,gR}='38;5;253' \
+    {ur,uw,ux,ue,gr,gw,gx,tr,tw,tx,su,sf,xa,oc,xx,lc,lm,in,bl,lp}=90 \
+    {uu,un,uR,gu,gn,gR}=37 \
     {nb,nk,ub,uk}=32 \
     {nm,ng,nt,um,ug,ut}='1;32' \
     sc=0 \
-    da='38;5;249'
+    da=90
 )"
 
 # Zsh completion styling

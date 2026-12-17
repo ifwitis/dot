@@ -32,14 +32,14 @@ quick-terminal-autohide = true
 
 # select custom themes below from themes/ directory
 # theme = default
-# theme = nightcity
-theme = phosphor
+theme = nightcity
+# theme = phosphor
 # theme = sakura
 # theme = dayfox
 
 font-family = "LiterationMono Nerd Font Mono" 
 
-background-opacity = 0.9
+background-opacity = 0.85
 background-blur = "true"
 window-show-tab-bar = "never"
 window-padding-x = 10
