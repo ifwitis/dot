@@ -1,4 +1,4 @@
-background = #eee8ef
+background = #f5eaf0
 foreground = #302433
 
 cursor-color = #a34873
@@ -20,12 +20,12 @@ palette = 11=#936c25
 palette = 12=#5277be
 palette = 13=#a15ba2
 
-# whites -> deeppurples
-palette = 7=#494052
-palette = 15=#302433
+# whites -> imperialpurples
+palette = 7=#503752
+palette = 15=#38213f
 
 # black -> white
 palette = 0=#ffffff
 
 # brightcyan -> sakura
-palette = 14=#a34873
+palette = 14=#b34f85

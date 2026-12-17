@@ -1,4 +1,4 @@
-background = #f6f2ee
+background = #f5f0e8
 foreground = #19263d
 
 cursor-color = #2848a9
@@ -20,12 +20,12 @@ palette = 11=#c16b18
 palette = 12=#4262bd
 palette = 13=#854bd9
 
-# whites -> deepblues
-palette = 7=#364258
-palette = 15=#19263d
+# whites -> midnightblues
+palette = 7=#404a64
+palette = 15=#222c46
 
 # black -> offwhite
 palette = 0=#f6f2ee
 
 # brightcyan -> royalblue
-palette = 14=#2848a9
+palette = 14=#2549b5
