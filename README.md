@@ -60,8 +60,10 @@ DOTFILES="$HOME/dot/dotfiles"
 
 mkdir -p "$CONFIG_HOME" "$HOME/.config"
 
-ln -s "$DOTFILES/tmux/.tmux.conf" "$HOME/.tmux.conf"
+ln -s "$DOTFILES/fastfetch" "$HOME/.config/fastfetch"
 ln -s "$DOTFILES/ghostty" "$HOME/.config/ghostty"
+ln -s "$DOTFILES/ssh/config" ~/.ssh/config
+ln -s "$DOTFILES/tmux/.tmux.conf" "$HOME/.tmux.conf"
 ln -s "$DOTFILES/nvim" "$CONFIG_HOME/nvim"
 ln -s "$DOTFILES/zsh/.zshrc" "$HOME/.zshrc"
 ln -s "$DOTFILES/zsh" "$CONFIG_HOME/zsh"
