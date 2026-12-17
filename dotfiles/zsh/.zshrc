@@ -1,3 +1,5 @@
+clear
+
 # Startup time tracker
 zmodload zsh/datetime
 zmodload zsh/complist
@@ -86,9 +88,12 @@ npm()      { _load_nvm; npm "$@"; }
 npx()      { _load_nvm; npx "$@"; }
 corepack() { _load_nvm; corepack "$@"; }
 
-# =================================
-# ===== Command Alternatives ======
-# =================================
+# ===========================================
+# ===== Command Alternatives & Aliases ======
+# ===========================================
+
+# Startup
+alias mreow='exec zsh'
 
 # Zoxide
 eval "$(zoxide init zsh)"
@@ -216,3 +221,4 @@ print -P "%F{244}⚡ Shell initialized in ${TOTAL_MS}ms%f"
 # Debug startup
 # zprof
 
+fastfetch

@@ -32,9 +32,9 @@ quick-terminal-autohide = true
 
 # select custom themes below from themes/ directory
 # theme = default
-theme = nightcity
+# theme = nightcity
 # theme = phosphor
-# theme = sakura
+theme = sakura
 # theme = dayfox
 
 font-family = "LiterationMono Nerd Font Mono" 
@@ -54,7 +54,7 @@ title = " "
 
 # select from custom shaders below
 
-# custom-shader = shaders/cursor_smear.glsl
+custom-shader = shaders/cursor_smear.glsl
 # custom-shader = shaders/bloom.glsl
 # custom-shader = shaders/space.glsl
 # custom-shader = shaders/galaxy.glsl
