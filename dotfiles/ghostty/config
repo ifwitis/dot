@@ -1,10 +1,22 @@
 # Ghostty configuration
 # https://ghostty.org/docs/config
 
-keybind = global:alt+shift+t=toggle_quick_terminal
-
 # automatically open tmux
 command = /opt/homebrew/bin/tmux new-session -A -s main
+
+# --- Keybindings ---
+keybind = clear
+
+# essentials
+keybind = cmd+c=copy_to_clipboard
+keybind = cmd+v=paste_from_clipboard
+keybind = cmd+n=new_window
+keybind = cmd+w=close_window
+keybind = cmd+q=quit
+keybind = cmd+shift+,=reload_config
+
+# quick terminal
+# keybind = global:alt+shift+t=toggle_quick_terminal
 
 # send escape sequences for Option as Meta
 macos-option-as-alt = true
@@ -27,23 +39,26 @@ keybind = cmd+z=unbind
 keybind = cmd+shift+z=unbind
 keybind = cmd+y=unbind
 
+# --- Configuration ---
+
 quick-terminal-size = 10%
 quick-terminal-autohide = true
 
 font-family = "LiterationMono Nerd Font Mono" 
 # font-family = "CaskaydiaCove Nerd Font Mono" 
 
-background-opacity = 0.85
-background-blur = "true"
-window-show-tab-bar = "never"
+background-opacity = 0.9
+background-opacity-cells = true
+background-blur = true
+window-show-tab-bar = never
 window-padding-x = 10
 window-padding-y = 10
 window-padding-balance = true
 window-padding-color = background
-bell-features = "no-title"
-# macos-titlebar-style = "hidden"
-macos-titlebar-style = "transparent"
-macos-titlebar-proxy-icon = "hidden"
+bell-features = no-title
+# macos-titlebar-style = hidden
+macos-titlebar-style = transparent
+macos-titlebar-proxy-icon = hidden
 title = " "
 
 # select custom themes below from themes/ directory

@@ -22,9 +22,13 @@ return {
         diagnostics = false,
       },
       highlights = {
-        buffer_selected = selected,
-        numbers_selected = selected,
-        modified_selected = selected,
+        fill = { bg = "NONE" },
+        background = { bg = "NONE" },
+        buffer_selected = { bg = "NONE" },
+        buffer_visible = { bg = "NONE" },
+        separator = { bg = "NONE" },
+        separator_selected = { bg = "NONE" },
+        separator_visible = { bg = "NONE" },
       },
     })
   end,

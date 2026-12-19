@@ -5,6 +5,9 @@ return {
     vim.opt.showcmd = true
     vim.opt.showcmdloc = 'statusline'
     vim.opt.showmode = false
+    local function modified()
+      return vim.bo.modified and "●" or ""
+    end
 
     require('lualine').setup({
       options = {
@@ -16,8 +19,14 @@ return {
       },
       sections = {
         lualine_a = { 'mode' },
-        lualine_b = { 'branch', 'diff', 'diagnostics' },
-        lualine_c = {},
+        lualine_b = { 'branch', 'diff', },
+        lualine_c = {
+          {
+            modified,
+            color = "DiagnosticWarn",
+            padding = 1,
+          }
+        },
         lualine_x = {
           {
             function()
